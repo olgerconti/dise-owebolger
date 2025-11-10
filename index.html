@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mi Mundo Tech Solutions: Soluciones tecnológicas y soporte TI para impulsar tu negocio.">
+  <meta name="author" content="Mi Mundo Tech Solutions">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <title>Inicio | Mi Mundo Tech Solutions</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main>
+
+    <header id="encabezado">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="var(--color-acento)" stroke-width="5"/>
+          <path d="M50,5 A45,45 0 0,1 95,50 L95,60 A45,45 0 0,1 50,95 L40,95 A45,45 0 0,1 5,50 L5,40 A45,45 0 0,1 50,5 Z" fill="var(--color-acento)"/>
+          <circle cx="50" cy="50" r="20" fill="var(--color-primario)"/>
+        </svg>
+        <img src="img/logo.png" alt="Logo de Mi Mundo Tech">
+        <h1>Mi Mundo Tech Solutions</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="contenido-principal">
+
+      <section class="hero-banner">
+        <div class="hero-contenido">
+          <h2>¿Sientes que tu PC se arrastra?</h2>
+          <p>
+            Es hora de un rescate. Con nuestra repotenciación, tu máquina pasará de tortuga a guepardo digital. El rendimiento superior está a solo un paso.
+          </p>
+          <a href="contacto.html" class="btn btn-hero">¡DILE ADIÓS A LA LENTITUD!</a>
+        </div>
+      </section>
+
+      <section class="servicios">
+        <h2 class="servicios-header">Explora Nuestras Áreas Clave</h2>
+        
+        <figure class="map-figure">
+            <img src="img/area-ti.jpg" alt="Mapa interactivo de áreas de servicio" usemap="#servicemap" style="max-width: 100%; height: auto; border-radius: var(--radio);">
+            
+            <map name="servicemap">
+      <area shape="rect" coords="0,0,400,400" href="servicios.html#mantenimiento" alt="Mantenimiento Preventivo (Especialista TI)" title="Ir a Mantenimiento Preventivo">
+      
+      <area shape="rect" coords="400,0,800,400" href="servicios.html#cableado" alt="Cableado Estructurado (Ingeniería TI)" title="Ir a Cableado Estructurado">
+      
+      <area shape="rect" coords="0,400,400,800" href="servicios.html#reparacion" alt="Reparación de Computadoras" title="Ir a Reparación y Diagnóstico">
+      
+      <area shape="rect" coords="400,400,800,800" href="servicios.html#cableado" alt="Servidores e Infraestructura (Cableado)" title="Ir a Cableado Estructurado">
+    </map>
+            <figcaption class="map-figcaption">Haz clic en las áreas clave de la imagen para ir a los servicios.</figcaption>
+        </figure>
+
+      <article class="card">
+          <picture>
+            <source srcset="img/laptop.jpg 1000w, img/laptop.jpg 700w, img/laptop.jpg 300w" 
+                    sizes="(max-width: 600px) 100vw, 300px">
+            <img src="img/laptop.jpg" alt="Técnico realizando mantenimiento preventivo de una laptop" title="Mantenimiento Preventivo">
+          </picture>
+          <h3>MANTENIMIENTO PREVENTIVO</h3>
+          <p>Planes periódicos para optimizar el rendimiento de PCs, laptops y servidores, prolongando su vida útil.</p>
+          <a href="servicios.html#mantenimiento" class="btn">Ver más</a>
+        </article>
+
+        <article class="card">
+          <img src="img/reparacion-pc.jpg" alt="Diagnóstico y reparación de fallas en hardware y software" title="Reparación y Diagnóstico">
+          <h3>REPARACIÓN Y DIAGNÓSTICO</h3>
+          <p>Solución experta de fallas de hardware, software y problemas de sistema operativo, garantizando el rápido retorno a la operación.</p>
+          <a href="servicios.html#reparacion" class="btn">Ver más</a>
+        </article>
+
+        <article class="card">
+          <img src="img/cableado.jpg" alt="Infraestructura de cableado estructurado UTP o fibra en rack de servidor" title="Cableado Estructurado">
+          <h3>CABLEADO ESTRUCTURADO Y REDES</h3>
+          <p>Diseño e implementación profesional de infraestructura de cableado UTP/Fibra para una conectividad de red rápida y fiable.</p>
+          <a href="servicios.html#cableado" class="btn">Ver más</a>
+        </article>
+      </section>
+
+    </section>
+
+    <footer id="footer-principal">
+      <div class="footer-contenido">
+        <img src="img/logo.png" alt="Logo pequeño de Mi Mundo Tech">
+        <div class="footer-texto">
+          <p>© 2025 Mi Mundo Tech Solutions | Soluciones Tecnológicas</p>
+          <p>📧 contacto@mimundotech.com</p>
+          <a href="#">Política de privacidad</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>

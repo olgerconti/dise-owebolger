@@ -1,0 +1,577 @@
+:root {
+  --color-primario: #005f73;
+  --color-secundario: #0a9396;
+  --color-acento: #94d2bd;
+  --color-fondo: #fdfdfd;
+  --color-texto: #333;
+  --radio: 10px;
+  --espaciado: 1rem;
+}
+
+/* 1. ANIMACIÓN DE CARGA DE PÁGINA (Fade-In) */
+@keyframes fadeInContent {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. ANIMACIÓN DE TÍTULOS DE SECCIÓN (Slide-Up) */
+@keyframes slideUpTitle {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ANIMACIÓN: Definición de la animación de giro */
+@keyframes girarLogo {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* Aplicación de la animación al cargar el contenido principal */
+#contenido-principal {
+    animation: fadeInContent 1s ease-out forwards;
+    padding-top: 1rem; /* Asegurar espaciado después del header */
+}
+
+/* ======= SVG y Logo ICONO ======= */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo img {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Estilo para el SVG (el engranaje) */
+.logo-icon {
+    width: 2rem;
+    height: 2rem;
+    /* Aplicación de la animación y opacidad */
+    animation: girarLogo 8s linear infinite; /* Animación de giro */
+    opacity: 0.8;
+    transition: opacity 0.5s ease;
+}
+
+.logo-icon:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* ======= ENCABEZADO ======= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-primario);
+  color: #fff;
+  padding: var(--espaciado);
+  flex-wrap: wrap;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  /* Transición suave al pasar el mouse */
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  color: var(--color-acento);
+  transform: translateY(-2px); /* Efecto visual al pasar el mouse (Transición 1) */
+}
+
+/* ======= HERO BANNER (Nuevo estilo para imagen de fondo) ======= */
+.hero-banner {
+    background: linear-gradient(rgba(0, 95, 115, 0.5), rgba(0, 95, 115, 0.5)), /* Capa de superposición para mejor lectura */
+                url('img/pc-lentop.png') no-repeat center center; /* Imagen adjunta de referencia */
+    background-size: cover;
+    height: 400px; /* Altura del banner */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Alinear el contenido a la izquierda, como en el ejemplo */
+    color: white;
+    padding: 0 5%;
+    margin-bottom: 2rem;
+}
+
+.hero-contenido {
+    max-width: 550px; /* Limitar el ancho del texto */
+    text-align: left;
+    padding: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.15); /* Ligero fondo oscuro para mejor contraste */
+    border-radius: var(--radio);
+}
+
+.hero-contenido h2 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-contenido p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.btn-hero {
+    background-color: var(--color-acento);
+    color: var(--color-primario);
+    padding: 0.75rem 1.5rem;
+    font-weight: bold;
+    border-radius: 5px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.btn-hero:hover {
+    background-color: var(--color-primario);
+    color: var(--color-acento);
+}
+
+/* ======= INTRO (Mantiene el estilo para Sobre Nosotros/Contacto) ======= */
+.intro {
+  text-align: center;
+  padding: 2rem 1rem;
+  background-color: var(--color-acento);
+  border-radius: var(--radio);
+  margin: 2rem auto;
+  max-width: 900px;
+}
+
+/* Aplicación de animación de título a secciones */
+.intro h2,
+.servicios-header,
+.tabla-header,
+.servicio-title {
+    color: var(--color-primario);
+    margin-bottom: 0.5rem;
+    animation: slideUpTitle 0.8s ease-out 0.2s backwards;
+}
+
+
+/* Clases añadidas para SOBRE-NOSOTROS.HTML */
+.intro-parrafo {
+  margin-top: 1rem;
+}
+
+.mv-container {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.mv-card {
+    flex: 1;
+    min-width: 250px;
+    background: var(--color-fondo);
+    padding: 1rem;
+    border-radius: var(--radio);
+}
+
+.mv-title {
+    color: var(--color-primario);
+    border-bottom: 2px solid var(--color-acento);
+    padding-bottom: 0.5rem;
+}
+
+/* Clases añadidas para INDEX.HTML */
+.servicios-header {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding-top: 1rem;
+}
+
+.map-figure {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.map-figcaption {
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+
+/* ======= SECCIÓN DE SERVICIOS / CARDS ======= */
+.servicios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: var(--radio);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  /* Transición de escalado para la interactividad (Transición 2) */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card:nth-child(odd) {
+  background-color: #f8f8f8;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  /* Aplicación de filtro y opacidad */
+  filter: grayscale(0.5); /* Filtro CSS */
+  opacity: 0.9; /* Opacidad CSS */
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.card img:hover {
+  filter: grayscale(0);
+  opacity: 1;
+  transform: scale(1.05); /* Escalado CSS */
+}
+
+.card h3 {
+  margin: 1rem;
+  color: var(--color-secundario);
+}
+
+.card p {
+  margin: 0 1rem 1rem;
+  font-size: 0.95em;
+}
+
+/* BOTÓN: Añadiendo efecto de escala en hover */
+.btn {
+  display: inline-block;
+  background-color: var(--color-secundario);
+  color: #fff;
+  margin: 0.5rem 1rem 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease; /* Transición modificada */
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: var(--color-primario);
+  transform: scale(1.05); /* Efecto de "clic" */
+}
+
+/* Estilo para botones con margen superior */
+.btn-top-margin {
+    margin-top: 1rem;
+    display: inline-block !important; /* Asegurar que no se rompa el layout */
+}
+
+/* Estilo para botón de ancho completo (en contacto.html) */
+.btn-full-width {
+    border: none;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 1.5rem 0 0;
+}
+
+
+/* ======= ESTILOS DE TABLA PERSONALIZADA (servicios.html) ======= */
+.tabla-section {
+    max-width: 1000px;
+    display: block !important; /* Sobrescribe el display: grid de .servicios */
+}
+
+.tabla-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.tabla-caption {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.tabla-planes {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tabla-planes th, .tabla-planes td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+.tabla-planes th {
+    background-color: var(--color-primario);
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.tabla-planes tbody tr:nth-child(even) {
+    background-color: #f4f4f4;
+}
+
+.tabla-planes td:first-child {
+    text-align: left;
+    font-weight: 500;
+    color: var(--color-secundario);
+}
+
+.tabla-planes .precio {
+    font-weight: bold;
+    color: var(--color-primario);
+    background-color: var(--color-acento);
+}
+
+/* Clases añadidas para SERVICIOS.HTML - Estructura de contenido */
+.servicio-section {
+    background-color: var(--color-fondo); /* Estilo base */
+    text-align: left;
+    padding: 2rem;
+    max-width: 1100px;
+}
+
+.servicio-section.acento-bg {
+    background-color: var(--color-acento); /* Sobrescribe para fondo acento */
+}
+
+.servicio-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.servicio-container {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.servicio-section.reverse-wrap .servicio-container {
+    flex-wrap: wrap-reverse;
+}
+
+.servicio-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.servicio-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.servicio-image img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radio);
+    filter: none;
+    opacity: 1;
+}
+
+.list-header {
+    margin-top: 1rem;
+    color: var(--color-secundario);
+}
+
+.list-header-primario {
+    margin-top: 1rem;
+    color: var(--color-primario);
+}
+
+
+/* ======= ESTILOS DE FORMULARIO (contacto.html) ======= */
+.form-container {
+    text-align: left;
+    padding: 1.5rem;
+    border: 1px solid var(--color-secundario);
+    border-radius: var(--radio);
+    margin: 2rem auto;
+    max-width: 500px;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+#contenido-principal form label {
+    display: block;
+    margin-bottom: 0.3rem;
+    margin-top: 0.8rem;
+    font-weight: bold;
+    color: var(--color-primario);
+}
+
+#contenido-principal form input[type="text"],
+#contenido-principal form input[type="email"],
+#contenido-principal form input[type="tel"],
+#contenido-principal form select,
+#contenido-principal form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+}
+
+#contenido-principal form input:focus,
+#contenido-principal form select:focus,
+#contenido-principal form textarea:focus {
+    border-color: var(--color-secundario);
+    outline: none;
+}
+
+#contenido-principal form textarea {
+    resize: vertical;
+}
+
+.contact-info {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--color-primario);
+    font-size: 1.1em;
+}
+
+
+/* ======= PIE DE PÁGINA ======= */
+#footer-principal {
+  background-color: var(--color-primario);
+  color: #fff;
+  padding: 2rem 1rem;
+  margin-top: 3rem;
+}
+
+.footer-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.footer-contenido img {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+}
+
+.footer-texto {
+  text-align: left;
+  font-size: 0.95em;
+}
+
+.footer-texto p {
+  margin: 3px 0;
+}
+
+.footer-texto a {
+  color: var(--color-acento);
+  text-decoration: none;
+}
+
+.footer-texto a:hover {
+  text-decoration: underline;
+}
+
+/* ======= MEDIA QUERIES (DISEÑO RESPONSIVE) ======= */
+@media (max-width: 768px) {
+    /* Ajuste en encabezado para dispositivos móviles */
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header nav {
+        margin-top: 1rem;
+    }
+
+    header nav ul {
+        justify-content: center;
+    }
+
+    /* Columnas de servicios en móvil: 1 columna */
+    .servicios {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+    
+    /* Tabla en móvil: hacerla desplazable */
+    .servicios section {
+        overflow-x: auto;
+    }
+
+    .tabla-planes {
+        display: block;
+        min-width: 600px; /* Asegura que la tabla no se colapse demasiado */
+    }
+
+    /* Ajuste del Hero Banner en móvil */
+    .hero-banner {
+        height: 300px;
+        justify-content: center; /* Centrar el texto en móvil */
+        text-align: center;
+    }
+    
+    .hero-contenido {
+        text-align: center;
+    }
+
+    .hero-contenido h2 {
+        font-size: 1.8rem;
+    }
+
+    .intro {
+        padding: 1.5rem 0.5rem;
+    }
+
+    /* Ajuste de Misión y Visión */
+    .mv-container {
+        gap: 1rem;
+    }
+    
+    .mv-card {
+        min-width: 100%;
+    }
+}
